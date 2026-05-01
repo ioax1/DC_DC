@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>用户工作台｜智能设计</title>
+    <link rel="icon" href="{{ url_for('static', filename='images/favicon.svg') }}" type="image/svg+xml">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/ai_style.css') }}">
+</head>
+<body class="content-page-body">
+    <div class="content-page-shell">
+        <header class="content-topbar glass-panel">
+            <a class="brand-link" href="/">智能设计</a>
+            <nav class="content-nav">
+                <a href="/">首页</a>
+                <a href="/dashboard">功能</a>
+                <a href="/workspace" class="active">用户工作台</a>
+                <a href="/manual">用户手册</a>
+<!--                <a href="/about">网站介绍</a>-->
+            </nav>
+        </header>
+
+        <main class="content-layout glass-panel workspace-layout">
+            <section>
+                <div class="eyebrow">用户工作台</div>
+                <h1>分析历史、设计报告与智能推荐中心</h1>
+                <p class="content-lead">这里集中展示你的历史分析记录、已保存报告，以及基于当前参数条件生成的智能推荐。</p>
+            </section>
+
+            {% if current_user %}
+            <section class="workspace-summary-grid">
+                <article class="content-card">
+                    <h2>当前用户</h2>
+                    <p>用户名：{{ current_user.username }}</p>
+                    <p>邮箱：{{ current_user.email }}</p>
+                </article>
+                <article class="content-card">
+                    <h2>模型状态</h2>
+                    <p>{{ model_status.provider }} · {{ model_status.model }}</p>
+                    <p>{{ model_status.mode_label }}</p>
+                </article>
+            </section>
+            {% else %}
+            <section class="content-card">
+                <h2>尚未登录</h2>
+                <p class="content-lead">登录后可查看分析历史、保存设计报告，并持续积累你的工程设计记录。</p>
+                <div class="auth-actions"><a href="/login" class="mini-action linkish">登录</a><a href="/register" class="mini-action solid">注册</a></div>
+            </section>
+            {% endif %}
+
+            <section class="workspace-panel-grid">
+                <article class="content-card workspace-card">
+                    <div class="workspace-card-head"><h2>分析历史</h2><button class="mini-action" id="refreshHistoryBtn" type="button">刷新</button></div>
+                    <p class="content-lead">点击任意历史记录可快速回填到功能参数区，便于复算与对比。</p>
+                    <div id="historyList" class="workspace-list empty-state">{% if current_user %}正在加载历史记录...{% else %}请先登录后查看。{% endif %}</div>
+                </article>
+                <article class="content-card workspace-card">
+                    <div class="workspace-card-head"><h2>报告中心</h2><button class="mini-action" id="refreshReportsBtn" type="button">刷新</button></div>
+                    <p class="content-lead">你在首页点击“保存当前报告”后，报告会自动进入这里，可用于回看、复制和导出 Markdown / HTML。</p>
+                    <div id="reportList" class="workspace-list empty-state">{% if current_user %}正在加载报告...{% else %}请先登录后查看。{% endif %}</div>
+                </article>
+            </section>
+
+            <section class="workspace-panel-grid single">
+                <article class="content-card workspace-card">
+                    <div class="workspace-card-head"><h2>智能参数推荐</h2><button class="mini-action solid" id="generateRecommendationsBtn" type="button">生成推荐</button></div>
+                    <form id="recommendationForm" class="form-grid compact-form">
+                        <div class="input-group input-group-full"><label for="recTopology">拓扑类型</label><select id="recTopology" name="topology"><option value="buck">Buck 降压</option><option value="boost">Boost 升压</option><option value="flyback">Flyback 反激</option><option value="forward">Forward 正激</option></select></div>
+                        <div class="input-group"><label for="recVin">Vin / V</label><input id="recVin" name="Vin" type="number" value="48" step="0.1"></div>
+                        <div class="input-group"><label for="recVout">Vout / V</label><input id="recVout" name="Vout" type="number" value="12" step="0.1"></div>
+                        <div class="input-group"><label for="recIout">Iout / A</label><input id="recIout" name="Iout" type="number" value="5" step="0.1"></div>
+                        <div class="input-group"><label for="recFs">Fs / kHz</label><input id="recFs" name="Fs" type="number" value="100" step="1"></div>
+                    </form>
+                    <div id="recommendationList" class="workspace-list empty-state">点击“生成推荐”后，这里会显示优化建议。</div>
+                </article>
+            </section>
+        </main>
+    </div>
+
+    <script id="workspace-context" type="application/json">{{ {'authenticated': (current_user is not none), 'currentUser': current_user}|tojson }}</script>
+    <script src="{{ url_for('static', filename='js/workspace.js') }}"></script>
+</body>
+</html>

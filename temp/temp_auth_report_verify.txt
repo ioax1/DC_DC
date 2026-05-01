@@ -1,0 +1,8 @@
+HOME=200
+WORKSPACE_REDIRECT=302
+ANALYZE_UNAUTH=401
+REGISTER=400
+LOGIN=200
+QWEN_PING_AUTH=200
+SAVE_REPORT=200 {'data': {'report': {'body': 'BUCK 变换器设计报告\n输入条件：Vin=48.0 V, Vout=12.0 V, Iout=5.0 A, Fs=100.0 kHz\n效率：93.19 %\n纹波：0.5114 %\n占空比：0.2578\n推荐电感：60.00 uH\n推荐电容：31.25 uF\n智能建议：建议将 MOSFET 升级为 GaN 器件 (例如 GS66508) 以减少开关损耗。', 'title': 'BUCK 设计报告'}, 'save_result': {'message': '报告已保存。', 'status': 'success'}}, 'status': 'success'}
+REPORTS=200 {'data': [{'created_at': '2026-03-07 06:08:49', 'id': 2, 'report_body': 'BUCK 变换器设计报告\n输入条件：Vin=48.0 V, Vout=12.0 V, Iout=5.0 A, Fs=100.0 kHz\n效率：93.19 %\n纹波：0.5114 %\n占空比：0.2578\n推荐电感：60.00 uH\n推荐电容：31.25 uF\n智能建议：建议将 MOSFET 升级为 GaN 器件 (例如 GS66508) 以减少开关损耗。', 'title': 'BUCK 设计报告'}, {'created_at': '2026-03-07 06:07:37', 'id': 1, 'report_body': 'BUCK 变换器设计报告\n输入条件：Vin=48.0 V, Vout=12.0 V, Iout=5.0 A, Fs=100.0 kHz\n效率：93.19 %\n纹波：0.5114 %\n占空比：0.2578\n推荐电感：60.00 uH\n推荐电容：31.25 uF\n智能建议：建议将 MOSFET 升级为 GaN 器件 (例如 GS66508) 以减少开关损耗。', 'title': 'BUCK 设计报告'}], 'status': 'success'}

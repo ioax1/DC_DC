@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DC-DC变换器设计与仿真分析工具</title>
+    <link rel="icon" href="/static/images/favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+    <div class="container">
+        <h1>DC-DC变换器设计与仿真分析工具</h1>
+
+        <!-- 拓扑选择区域 -->
+        <div class="topology-selector">
+            <label for="topology">选择拓扑:</label>
+            <select id="topology" name="topology">
+                <option value="buck">Buck (降压)</option>
+                <option value="boost">Boost (升压)</option>
+            </select>
+        </div>
+
+        <!-- 电路图展示区域 -->
+        <div class="schematic-display">
+            <h2>电路原理图</h2>
+            <img id="schematic-img" src="/static/images/buck_schematic.png" alt="Buck Converter Schematic" class="schematic-img">
+            <p id="schematic-note" class="schematic-note">这是您的 Buck 电路 LTspice 仿真图。</p>
+        </div>
+
+        <div class="main-content">
+            <!-- 理想参数计算区域 -->
+            <div class="card">
+                <h2>1. 理想参数计算</h2>
+                <form id="param-form">
+                    <input type="hidden" id="topology-field" name="topology" value="buck">
+                    <label for="Vin">输入电压 Vin (V):</label>
+                    <input type="number" id="Vin" name="Vin" step="0.1" min="0.1" max="600" value="12" required><br><br>
+
+                    <label for="Vout">输出电压 Vout (V):</label>
+                    <input type="number" id="Vout" name="Vout" step="0.1" min="0.1" max="600" value="5" required><br><br>
+
+                    <label for="Iout">输出电流 Iout (A):</label>
+                    <input type="number" id="Iout" name="Iout" step="0.01" min="0.01" max="1000" value="1" required><br><br>
+
+                    <label for="Fs">开关频率 Fs (kHz):</label>
+                    <input type="number" id="Fs" name="Fs" step="0.1" min="1" max="2000" value="100" required><br><br>
+
+                    <button type="submit" class="calc-btn">计算理想参数</button>
+                </form>
+                <div id="ideal-result" class="result-area">
+                    <p>请输入参数并点击"计算理想参数"按钮。</p>
+                </div>
+            </div>
+
+            <!-- ML 智能优化区域 -->
+            <div class="card">
+                <h2>2. ML 智能优化</h2>
+                <p class="info-text">基于多目标优化算法，自动搜索 Pareto 最优参数组合。</p>
+                <button id="optimize-btn" class="calc-btn">开始 ML 优化</button>
+                <div id="optimize-result" class="result-area">
+                    <p>请选择拓扑后点击"开始 ML 优化"按钮。</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- 3. 优化结果可视化分析（新增图表展示区域） -->
+        <div class="card full-width">
+            <h2>3. 优化结果可视化分析</h2>
+            <div class="charts-container">
+                <div class="chart-box">
+                    <h3>帕累托前沿图</h3>
+                    <div id="pareto-chart" class="chart-placeholder">
+                        <p class="chart-placeholder-text">优化完成后自动加载对应分析图表</p>
+                    </div>
+                </div>
+                <div class="chart-box">
+                    <h3>参数灵敏度分析图</h3>
+                    <div id="sensitivity-chart" class="chart-placeholder">
+                        <p class="chart-placeholder-text">优化完成后自动加载对应分析图表</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 4. 最优参数智能解读（新增智能分析模块） -->
+        <div class="card full-width">
+            <h2>4. 最优参数智能解读</h2>
+            <div id="intelligent-analysis" class="result-area">
+                <p class="info-text">优化完成后自动生成智能解读内容。</p>
+            </div>
+        </div>
+
+        <!-- 5. DC/DC 双方案快速对比 -->
+        <div class="card full-width">
+            <h2>5. DC/DC 双方案快速对比</h2>
+            <p class="info-text">基于当前输入条件，一键对比 Buck 与 Boost 两类方案的关键指标，便于教学展示和快速判断。</p>
+            <button id="compare-btn" class="calc-btn">开始双方案对比</button>
+            <div id="compare-result" class="result-area">
+                <p>点击“开始双方案对比”后，这里会显示 DC/DC 的关键指标对比结果。</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- 图表放大查看弹窗 -->
+    <div id="chart-viewer" class="chart-viewer-overlay">
+        <div class="chart-viewer-toolbar">
+            <span id="chart-viewer-title" class="chart-viewer-title"></span>
+            <div class="chart-viewer-controls">
+                <button type="button" class="chart-viewer-btn" id="chart-zoom-out">缩小</button>
+                <span id="chart-zoom-level" class="chart-viewer-btn" style="min-width:60px;text-align:center;">100%</span>
+                <button type="button" class="chart-viewer-btn" id="chart-zoom-in">放大</button>
+                <button type="button" class="chart-viewer-btn" id="chart-viewer-close">关闭</button>
+            </div>
+        </div>
+        <div class="chart-viewer-content">
+            <img id="chart-viewer-img" src="" alt="">
+        </div>
+        <p class="chart-viewer-zoom-hint">滚轮缩放 · 拖动平移</p>
+    </div>
+
+    <script src="/static/js/script.js"></script>
+</body>
+</html>

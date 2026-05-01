@@ -1,0 +1,6 @@
+AUTH_BEFORE_LOGOUT={'authenticated': True, 'status': 'success', 'user': {'created_at': '2026-03-07 06:47:46', 'email': 'drawer_user@example.com', 'id': 8, 'username': 'drawer_user'}}
+LOGOUT_RESPONSE={'message': '已安全退出登录。', 'status': 'success'}
+AUTH_AFTER_LOGOUT={'authenticated': False, 'status': 'success', 'user': None}
+HAS_AGENT_FAB=True
+HAS_AGENT_DRAWER=True
+HAS_LOGOUT_BTN=False

@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>网站介绍｜智能设计</title>
+    <link rel="icon" href="{{ url_for('static', filename='images/favicon.svg') }}" type="image/svg+xml">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/ai_style.css') }}">
+</head>
+<body class="about-page-body">
+    <div class="about-page-shell about-vc-shell">
+        <div class="about-bg-grid"></div>
+        <div class="about-vc-noise"></div>
+        <div class="about-bg-glow about-bg-glow-a"></div>
+        <div class="about-bg-glow about-bg-glow-b"></div>
+
+        <header class="about-topbar about-vc-topbar">
+            <a class="about-brand about-vc-brand" href="/">
+                <span class="about-vc-brand-mark"></span>
+                <span>智能设计</span>
+            </a>
+            <nav class="about-nav about-vc-nav">
+                <a href="/" class="active">首页</a>
+                <a href="/dashboard">功能</a>
+                <a href="/manual">用户手册</a>
+<!--                <a href="/about">网站介绍</a>-->
+            </nav>
+            <div class="about-vc-nav-actions">
+                <a href="/workspace" class="about-vc-btn about-vc-btn-ghost">工作台</a>
+                <a href="/dashboard" class="about-vc-btn about-vc-btn-solid">立即体验</a>
+            </div>
+        </header>
+
+        <main class="about-main about-vc-main">
+            <section class="about-vc-hero about-vc-reveal">
+                <div class="about-vc-badge">新一代 DC-DC 智能设计平台</div>
+                <h1 class="about-vc-title">
+                    电源设计平台
+                    <span>像现代产品一样清晰、专业</span>
+                </h1>
+                <p class="about-vc-subtitle">
+                    面向中国工程用户打造的 DC/DC / Flyback / Forward 智能设计平台，把参数计算、效率与纹波评估、ML 优化图谱、中文智能问答与工作台留档整合到同一体验中，既适合本地验证，也具备成熟产品般的展示质感。
+                </p>
+                <div class="about-vc-hero-actions">
+                    <a href="/dashboard" class="about-vc-btn about-vc-btn-solid">进入功能</a>
+                    <a href="/manual" class="about-vc-btn about-vc-btn-ghost">查看用户手册</a>
+                </div>
+
+                <div class="about-vc-hero-panel glass-panel">
+                    <div class="about-vc-window-top">
+                        <div class="about-vc-window-dots"><span></span><span></span><span></span></div>
+                        <div class="about-vc-window-label">Intelligent Power Design Workspace</div>
+                    </div>
+
+                    <div class="about-vc-showcase-grid">
+                        <div class="about-vc-side-stack">
+                            <div class="about-vc-mini-card about-vc-float-slow">
+                                <span>输入工况</span>
+                                <strong>Vin / Vout / Iout / Fs</strong>
+                                <p>统一建立设计问题与边界条件</p>
+                            </div>
+                            <div class="about-vc-mini-card about-vc-float-delayed">
+                                <span>解析输出</span>
+                                <strong>效率 / 纹波 / 占空比</strong>
+                                <p>关键指标即时反馈，帮助快速判断方案可行性</p>
+                            </div>
+                        </div>
+
+                        <div class="about-vc-core-stage">
+                            <div class="about-vc-orbit about-vc-orbit-a"></div>
+                            <div class="about-vc-orbit about-vc-orbit-b"></div>
+                            <div class="about-vc-core-ring">
+                                <div class="about-vc-core-ring-inner">
+                                    <span>智能设计中枢</span>
+                                    <strong>全拓扑支持</strong>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="about-vc-side-stack">
+                            <div class="about-vc-mini-card about-vc-float-slow">
+                                <span>优化图谱</span>
+                                <strong>Pareto / 灵敏度</strong>
+                                <p>把多目标折中关系更直观地解释给用户</p>
+                            </div>
+                            <div class="about-vc-mini-card about-vc-float-delayed">
+                                <span>智能交互</span>
+                                <strong>离线 / DeepSeek / Qwen</strong>
+                                <p>支持模式切换、追问解释和连通测试</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="about-vc-stat-row">
+                    <div class="about-vc-stat-card about-vc-reveal-delay-1">
+                        <span>覆盖拓扑</span>
+                        <strong>4 种核心拓扑</strong>
+                    </div>
+                    <div class="about-vc-stat-card about-vc-reveal-delay-2">
+                        <span>智能模式</span>
+                        <strong>离线 / DeepSeek / Qwen</strong>
+                    </div>
+                    <div class="about-vc-stat-card about-vc-reveal-delay-3">
+                        <span>核心表达</span>
+                        <strong>图形 · 对话 · 报告</strong>
+                    </div>
+                    <div class="about-vc-stat-card about-vc-reveal-delay-4">
+                        <span>产品定位</span>
+                        <strong>工程展示级平台</strong>
+                    </div>
+                </div>
+            </section>
+
+            <section class="about-section about-vc-section">
+                <div class="about-vc-section-head about-vc-reveal">
+                    <div class="about-kicker">平台能力</div>
+                    <h2>不是堆功能，而是围绕真实使用链路打磨体验</h2>
+                    <p>
+                        覆盖 Buck, Boost, Flyback, Forward 四大基础与隔离型拓扑，支持参数正向计算与逆向优化的闭环工作流。
+                    </p>
+                </div>
+
+                <div class="about-feature-grid about-vc-feature-grid">
+                    <article class="about-feature-card glass-subpanel about-vc-feature-card about-vc-reveal-delay-1">
+                        <span class="about-feature-index">01</span>
+                        <h3>统一设计入口</h3>
+                        <p>参数输入、状态查看、损耗理解、优化图读取与解释输出都集中在一个完整工作流中，减少用户认知切换。</p>
+                    </article>
+                    <article class="about-feature-card glass-subpanel about-vc-feature-card about-vc-reveal-delay-2">
+                        <span class="about-feature-index">02</span>
+                        <h3>智能助手内聚</h3>
+                        <p>把推理模式切换、模型切换、联通测试与持续对话统一收敛到智能助手中，主页面更聚焦设计任务本身。</p>
+                    </article>
+                    <article class="about-feature-card glass-subpanel about-vc-feature-card about-vc-reveal-delay-3">
+                        <span class="about-feature-index">03</span>
+                        <h3>多层工程表达</h3>
+                        <p>用指标卡、拓扑图、帕累托前沿图、参数灵敏度分析图与中文解读，多层呈现工程结果而不是只给数字。</p>
+                    </article>
+                    <article class="about-feature-card glass-subpanel about-vc-feature-card about-vc-reveal-delay-4">
+                        <span class="about-feature-index">04</span>
+                        <h3>本地与在线兼容</h3>
+                        <p>既支持本地离线模式稳定演示，也支持在线大模型完成对话、解释、测试与辅助推理，便于不同场景切换。</p>
+                    </article>
+                </div>
+            </section>
+
+            <section class="about-section about-process-section about-vc-process-section">
+                <div class="about-process-copy about-vc-reveal">
+                    <div class="about-kicker">使用路径</div>
+                    <h2>从输入到留档，形成清晰、完整的工程闭环</h2>
+                    <p>
+                        用户先定义设计工况，再查看解析结果与优化图，随后通过中文助手追问原因、验证模型状态，最后沉淀为工作台报告。这不是单页计算，而是一套更像产品的连续体验。
+                    </p>
+                </div>
+                <div class="about-process-stack about-vc-process-stack">
+                    <div class="about-process-item glass-subpanel about-vc-process-item about-vc-reveal-delay-1"><span>01</span><div><strong>输入工况</strong><p>定义 Vin、Vout、Iout 与 Fs，快速建立当前拓扑下的设计问题。</p></div></div>
+                    <div class="about-process-item glass-subpanel about-vc-process-item about-vc-reveal-delay-2"><span>02</span><div><strong>自动分析</strong><p>输出效率、纹波、占空比、电感、电容等指标，为第一轮工程判断提供依据。</p></div></div>
+                    <div class="about-process-item glass-subpanel about-vc-process-item about-vc-reveal-delay-3"><span>03</span><div><strong>优化图谱</strong><p>读取帕累托前沿图与参数灵敏度分析图，让多目标折中关系变得更直观可理解。</p></div></div>
+                    <div class="about-process-item glass-subpanel about-vc-process-item about-vc-reveal-delay-4"><span>04</span><div><strong>智能解释与留档</strong><p>在中文助手中继续追问、对比与验证，并把当前任务沉淀为可回看的工作报告。</p></div></div>
+                </div>
+            </section>
+
+            <section class="about-bottom-banner glass-panel about-vc-bottom-banner about-vc-reveal">
+                <div>
+                    <div class="about-kicker">结论</div>
+                    <h2>它更像一个真正可展示、可交互、可解释的电力电子智能设计产品。</h2>
+                    <p>重点不只是“算出结果”，而是把结果如何出现、如何被理解、如何被展示和如何沉淀也一起做好，从而显著提升平台完成度与专业感。</p>
+                </div>
+                <div class="about-bottom-actions about-vc-bottom-actions">
+                    <a href="/dashboard" class="about-vc-btn about-vc-btn-solid">立即体验</a>
+                    <a href="/workspace" class="about-vc-btn about-vc-btn-ghost">进入工作台</a>
+                </div>
+            </section>
+        </main>
+
+        <footer class="about-footer about-vc-footer">© {{ year }} 智能设计 · 面向中国工程场景的 DC-DC 智能设计平台</footer>
+    </div>
+</body>
+</html>

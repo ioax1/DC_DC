@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>智能设计 · DC-DC 变换器智能设计中枢</title>
+    <link rel="icon" href="{{ url_for('static', filename='images/favicon.svg') }}" type="image/svg+xml">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/ai_style.css') }}">
+    <!-- 优化性能：使用国内极速 CDN 并启用 defer 异步非阻塞加载 -->
+    <script src="https://cdn.staticfile.net/Chart.js/3.9.1/chart.min.js" defer></script>
+</head>
+<body>
+    <div class="page-shell">
+        <div class="bg-grid"></div>
+        <div class="bg-glow bg-glow-left"></div>
+        <div class="bg-glow bg-glow-right"></div>
+
+        <header class="topbar glass-panel topbar-advanced">
+            <div>
+                <div class="eyebrow">高端电力电子智能设计平台</div>
+                <h1>智能设计 · DC/DC 参数设计与优化分析平台</h1>
+                <p class="subtitle">聚焦 DC-DC 变换器设计、效率评估、纹波分析、多目标优化与中文智能解释。</p>
+                <nav class="top-nav">
+                    <a href="/">首页</a>
+                    <a href="/dashboard" class="active">功能</a>
+                    <a href="/workspace">用户工作台</a>
+                    <a href="/manual">用户手册</a>
+<!--                    <a href="/about">网站介绍</a>-->
+                </nav>
+            </div>
+            <div class="topbar-status topbar-meta">
+                <div class="status-chip online" id="statusProviderChip">{{ model_status.provider }} · {{ model_status.model }}</div>
+                <div class="status-chip" id="statusModeChip">{{ model_status.mode_label }}</div>
+                <div class="status-chip" id="statusTopologyChip">DC/DC 双拓扑</div>
+                {% if current_user %}
+                <div class="user-card">
+                    <span>欢迎，{{ current_user.username }}</span>
+                    <button id="logoutBtn" class="mini-action">退出</button>
+                </div>
+                {% else %}
+                <div class="auth-actions">
+                    <a href="/login" class="mini-action linkish">登录</a>
+                    <a href="/register" class="mini-action solid">注册</a>
+                </div>
+                {% endif %}
+            </div>
+        </header>
+
+        <main class="dashboard-grid dashboard-grid-advanced">
+            <section class="control-panel glass-panel">
+                <div class="section-head">
+                    <span class="section-index">01</span>
+                    <div>
+                        <h2>设计任务输入</h2>
+                        <p>先完成工况输入，再联动解析计算、损耗图谱、优化结果与智能解释。</p>
+                    </div>
+                </div>
+
+                <form id="calcForm" class="form-grid">
+                    <div class="input-group input-group-full">
+                        <label for="topology" class="form-label" title="选择基础电路拓扑结构">目标拓扑 <i class="fas fa-info-circle help-icon"></i></label>
+                        <select class="form-select elegant-input" id="topology" name="topology">
+                            <option value="buck">Buck 降压变换器</option>
+                            <option value="boost">Boost 升压变换器</option>
+                            <option value="flyback">Flyback 反激变换器</option>
+                            <option value="forward">Forward 正激变换器</option>
+                        </select>
+                    </div>
+                    <div class="input-group"><label for="Vin">输入电压 Vin / V</label><input type="number" id="Vin" name="Vin" value="48" step="0.1"></div>
+                    <div class="input-group"><label for="Vout">输出电压 Vout / V</label><input type="number" id="Vout" name="Vout" value="12" step="0.1"></div>
+                    <div class="input-group"><label for="Iout">输出电流 Iout / A</label><input type="number" id="Iout" name="Iout" value="5" step="0.1"></div>
+                    <div class="input-group"><label for="Fs">开关频率 Fs / kHz</label><input type="number" id="Fs" name="Fs" value="100" step="1"></div>
+                </form>
+
+                <div class="quick-stats">
+                    <div class="mini-card"><span class="mini-label">当前设计主题</span><strong id="topologyAlias">Buck 高效稳压</strong></div>
+                    <div class="mini-card"><span class="mini-label">系统模式</span><strong id="modelModeText">{{ model_status.mode_label }}</strong></div>
+                </div>
+                <div class="action-row action-row-inline action-row-wrap" data-authenticated="{{ 'true' if current_user else 'false' }}">
+                    <button type="button" id="btnAnalyze" class="btn-primary"{{ ' disabled' if not current_user else '' }}>开始智能分析</button>
+                    <button type="button" id="btnOptimize" class="btn-secondary"{{ ' disabled' if not current_user else '' }}>读取优化结果</button>
+                    <button type="button" id="btnSaveReport" class="btn-ghost"{{ ' disabled' if not current_user else '' }}>保存当前报告</button>
+                </div>
+                {% if not current_user %}
+                <div class="login-gate-banner">当前未登录，核心分析、报告保存与在线模型测试功能已锁定。请先 <a href="/login">登录</a> 或 <a href="/register">注册</a>。</div>
+                {% endif %}
+
+                <div class="formula-panel">
+                    <div class="formula-title">平台能力</div>
+                    <ul>
+                        <li>自动输出电感、电容、占空比、效率、纹波与温升估计</li>
+                        <li>自动加载既有 ML Pareto 优化结果，支持 DC/DC 切换</li>
+                        <li>按需打开右下角智能助手，查看中文工程解释与建议</li>
+                    </ul>
+                </div>
+            </section>
+
+            <section class="hero-panel glass-panel">
+                <div class="section-head hero-head">
+                    <span class="section-index">02</span>
+                    <div>
+                        <h2>系统态势总览</h2>
+                        <p>通过拓扑示意、损耗分解和状态评估，快速判断当前方案是否稳定、是否仍有优化空间。</p>
+                    </div>
+                </div>
+                <div class="hero-visual">
+                    <div class="topology-stage">
+                        <div class="topology-badge" id="topologyBadge">BUCK</div>
+                        <div class="image-actions image-actions-topology">
+                            <button class="image-action-btn" data-image-target="topologyImage" data-image-title="拓扑结构示意图">放大查看</button>
+                            <button class="image-action-btn" data-image-open-window="topologyImage">新窗口打开</button>
+                        </div>
+                        <div class="energy-line energy-line-a"></div>
+                        <div class="energy-line energy-line-b"></div>
+                        <div class="topology-svg-wrap"><img id="topologyImage" class="zoomable-image" src="{{ url_for('static', filename='images/buck_schematic.png') }}" alt="拓扑结构示意图"></div>
+                        <div class="stage-kpis">
+                            <div class="stage-kpi"><span>能量路径</span><strong id="powerPathText">输入侧 → 降压调节 → 负载侧</strong></div>
+                            <div class="stage-kpi"><span>运行状态</span><strong id="systemStatusText">等待分析</strong></div>
+                        </div>
+                    </div>
+                    <div class="chart-stage">
+                        <div class="chart-card glass-subpanel"><div class="chart-title">损耗分解图谱</div><div class="chart-box"><canvas id="lossChart"></canvas></div></div>
+                        <div class="chart-card glass-subpanel"><div class="chart-title">系统状态雷达</div><div class="radar-shell"><div class="radar-ring radar-ring-1"></div><div class="radar-ring radar-ring-2"></div><div class="radar-ring radar-ring-3"></div><div class="radar-core"></div><div class="radar-text" id="radarText">待机</div></div></div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="metrics-panel glass-panel">
+                <div class="section-head compact">
+                    <span class="section-index">03</span>
+                    <div><h2>核心结果指标</h2><p>自动同步设计结果，用于快速判断性能上限与风险点。</p></div>
+                </div>
+                <div class="metric-grid" id="resultMetrics">
+                    <div class="metric-card emphasis"><div class="metric-value">--</div><div class="metric-label">效率</div></div>
+                    <div class="metric-card"><div class="metric-value">--</div><div class="metric-label">纹波率</div></div>
+                    <div class="metric-card"><div class="metric-value">--</div><div class="metric-label">占空比</div></div>
+                    <div class="metric-card"><div class="metric-value">--</div><div class="metric-label">电感</div></div>
+                    <div class="metric-card"><div class="metric-value">--</div><div class="metric-label">电容</div></div>
+                    <div class="metric-card warning"><div class="metric-value">--</div><div class="metric-label">预估温升</div></div>
+                </div>
+                <div class="dashboard-extra-grid innovation-grid">
+                    <div class="glass-subpanel innovation-panel">
+                        <div class="chart-title">拓扑切换快照</div>
+                        <div class="innovation-kv"><span>当前策略</span><strong id="topologyStrategyText">Buck 高效稳压</strong></div>
+                        <div class="innovation-kv"><span>推荐关注</span><strong id="topologyFocusText">输出稳定性与降压效率</strong></div>
+                        <div class="innovation-note" id="topologyInnovationNote">当前为 Buck 拓扑，适合中高输入电压向低压负载稳压输出场景。</div>
+                    </div>
+                    <div class="glass-subpanel innovation-panel">
+                        <div class="chart-title">工程建议胶囊</div>
+                        <div class="capsule-list" id="engineeringCapsules">
+                            <span class="capsule-tag">等待分析</span>
+                            <span class="capsule-tag">可切换拓扑</span>
+                            <span class="capsule-tag">可读取优化结果</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="opt-panel glass-panel">
+                <div class="section-head compact">
+                    <span class="section-index">04</span>
+                    <div><h2>ML 多目标优化推荐</h2><p>直接读取现有训练结果，并联动展示帕累托前沿图与参数灵敏度分析图。</p></div>
+                </div>
+                <div class="dashboard-extra-grid">
+                    <div class="glass-subpanel summary-panel">
+                        <div class="chart-title">状态摘要卡</div>
+                        <div class="summary-grid">
+                            <div class="summary-item"><span>当前拓扑</span><strong id="summaryTopology">Buck</strong></div>
+                            <div class="summary-item"><span>智能模式</span><strong id="summaryMode">{{ model_status.mode_label }}</strong></div>
+                            <div class="summary-item"><span>最近状态</span><strong id="summaryStatus">等待分析</strong></div>
+                            <div class="summary-item"><span>更新时间</span><strong id="summaryUpdatedAt">--:--:--</strong></div>
+                        </div>
+                        <div class="snapshot-highlight" id="snapshotHighlight">{% if current_user %}当前已登录，可立即启动分析、保存报告，并通过智能助手获取中文工程解释。{% else %}登录后可启动分析并生成你的当前任务快照。{% endif %}</div>
+                    </div>
+                    <div class="glass-subpanel timeline-panel">
+                        <div class="chart-title">最近操作时间线</div>
+                        <div class="timeline-list" id="activityTimeline">
+                            <div class="timeline-item"><span class="timeline-dot"></span><div><strong>系统就绪</strong><p>{% if current_user %}欢迎回来，现在可以开始分析、读取优化结果或保存报告。{% else %}平台已载入，请先登录后开启完整功能。{% endif %}</p></div></div>
+                        </div>
+                    </div>
+                </div>
+                <div id="optimizationResults" class="solution-list">
+                    <div class="empty-block">点击“读取优化结果”后，这里会展示当前拓扑的推荐方案。</div>
+                </div>
+                <div class="visual-grid">
+                    <div class="visual-card glass-subpanel image-card">
+                        <div class="chart-title">帕累托前沿图</div>
+                        <div class="image-actions"><button class="image-action-btn" data-image-target="paretoFigure" data-image-title="帕累托前沿图">放大查看</button><button class="image-action-btn" data-image-open-window="paretoFigure">新窗口打开</button></div>
+                        <div class="image-frame" id="paretoFigureFrame"><img id="paretoFigure" class="zoomable-image" alt="帕累托前沿图" src=""></div>
+                        <div class="figure-brief" id="paretoBriefText">帕累托前沿图用于展示效率与纹波等目标之间的折中边界。</div>
+                    </div>
+                    <div class="visual-card glass-subpanel image-card">
+                        <div class="chart-title">参数灵敏度分析图</div>
+                        <div class="image-actions"><button class="image-action-btn" data-image-target="sensitivityFigure" data-image-title="参数灵敏度分析图">放大查看</button><button class="image-action-btn" data-image-open-window="sensitivityFigure">新窗口打开</button></div>
+                        <div class="image-frame" id="sensitivityFigureFrame"><img id="sensitivityFigure" class="zoomable-image" alt="参数灵敏度分析图" src=""></div>
+                        <div class="figure-brief" id="sensitivityBriefText">参数灵敏度分析图用于判断哪些设计变量更值得优先调整。</div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <div id="modelSwitchToast" class="model-switch-toast" aria-live="polite"></div>
+
+    <button id="agentFab" class="agent-fab" type="button" aria-label="打开智能助手">
+        <span class="agent-fab-dot"></span>
+        <span>智能助手</span>
+    </button>
+
+    <aside id="agentDrawer" class="agent-drawer glass-panel">
+        <div class="agent-drawer-head">
+            <div>
+                <div class="eyebrow">智能交互终端</div>
+                <h3>中文工程分析助手</h3>
+                <p id="agentModelHint">当前模型：{{ model_status.provider }} · {{ model_status.model }}</p>
+            </div>
+            <button id="agentDrawerClose" class="drawer-close" type="button">×</button>
+        </div>
+        <section class="drawer-model-hub glass-subpanel">
+            <div class="chart-title">智能分析模型中枢</div>
+            <div class="mode-selector-wrap compact-mode-wrap">
+                <div class="mode-selector-card" id="modeSelectorCard">
+                    <div class="mode-selector-meta">
+                        <div class="mode-selector-title">推理模式切换</div>
+                        <div class="mode-selector-subtitle" id="modeSelectorSubtitle">根据当前网络与分析需求切换为离线、DeepSeek 或在线 Qwen 模式。</div>
+                    </div>
+                    <select id="aiMode" name="ai_mode" data-selected-mode="{{ model_status.selected_mode }}">
+                        <option value="offline">离线模式</option>
+                        <option value="deepseek">DeepSeek 智能模式</option>
+                        <option value="qwen">Qwen 智能模式</option>
+                    </select>
+                </div>
+                <div class="mode-selector-card qwen-model-selector" id="qwenModelSelectorCard">
+                    <div class="mode-selector-meta">
+                        <div class="mode-selector-title">模型选择</div>
+                        <div class="mode-selector-subtitle" id="qwenModelSubtitle">支持 Qwen 与 DeepSeek 模型切换，统一超时 60 秒。</div>
+                    </div>
+                    <select id="qwenModel" name="ai_model" data-selected-model="{{ model_status.model }}">
+                        {% for item in model_status.available_ai_models %}
+                        <option value="{{ item.id }}" data-provider="{{ item.provider }}">{{ item.id }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+                <div class="model-badge-row">
+                    <span class="model-tag-chip" id="modelTagChip">{{ model_status.model_label }}</span>
+                    <span class="model-scene-chip" id="modelSceneChip">{{ model_status.model_scene }}</span>
+                </div>
+                <div class="mode-hint" id="modeHint">{% if model_status.qwen_configured %}已检测到在线配置，可切换 Qwen 测试。{% else %}尚未检测到 Qwen Key，切换智能模式会自动回退离线模式。{% endif %}</div>
+                <div class="action-row action-row-inline action-row-wrap drawer-action-row">
+                    <button type="button" id="btnQwenPing" class="btn-ghost"{{ ' disabled' if not current_user else '' }}>测试模型</button>
+                </div>
+            </div>
+        </section>
+        <div class="chat-log" id="agentChat">
+            <div class="agent-msg info">
+                <div class="agent-title">系统内核</div>
+                <div class="agent-content">智能助手已待命。你可以先进行参数分析，再通过这里查看中文解释、风险诊断与优化建议。</div>
+            </div>
+        </div>
+        <div class="agent-input-wrap">
+            <textarea id="agentUserInput" placeholder="请输入你想咨询的问题，例如：Buck 拓扑下如何进一步降低纹波？"></textarea>
+            <div class="agent-input-actions">
+                <button id="agentSendBtn" class="btn-primary" type="button"{{ ' disabled' if not current_user else '' }}>发送问题</button>
+            </div>
+        </div>
+    </aside>
+
+    <div class="image-viewer" id="imageViewer">
+        <div class="image-viewer-backdrop" id="imageViewerBackdrop"></div>
+        <div class="image-viewer-panel glass-panel">
+            <div class="image-viewer-head">
+                <div>
+                    <div class="eyebrow">图像细节查看器</div>
+                    <h3 id="imageViewerTitle">图像预览</h3>
+                </div>
+                <div class="image-viewer-tools">
+                    <button id="imageZoomOut" type="button">－</button>
+                    <button id="imageZoomIn" type="button">＋</button>
+                    <button id="imageReset" type="button">重置</button>
+                    <button id="imageFit" type="button">适应屏幕</button>
+                    <button id="imageOpenNewWindow" type="button">新窗口</button>
+                    <button id="imageViewerClose" type="button">关闭</button>
+                </div>
+            </div>
+            <div class="image-viewer-stage" id="imageViewerStage">
+                <img id="imageViewerImg" alt="图像放大查看">
+            </div>
+        </div>
+    </div>
+
+    <script id="app-context" type="application/json">{{ {'modelStatus': model_status, 'currentUser': current_user, 'figureCatalog': figure_catalog}|tojson }}</script>
+    <script src="{{ url_for('static', filename='js/ai_core.js') }}"></script>
+</body>
+</html>
+

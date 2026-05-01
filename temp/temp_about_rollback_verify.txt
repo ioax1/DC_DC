@@ -1,0 +1,5 @@
+status_200=True
+has_feature_grid=True
+has_process_section=True
+no_mosaic_grid=True
+no_metrics_band=True

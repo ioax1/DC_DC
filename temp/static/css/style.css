@@ -1,0 +1,338 @@
+body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    background-color: #f0f2f5;
+    margin: 0;
+    padding: 20px;
+    color: #333;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    background-color: #fff;
+    padding: 30px 40px;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+}
+
+h1, h2 {
+    color: #1a237e;
+    border-bottom: 3px solid #3949ab;
+    padding-bottom: 10px;
+    margin-top: 30px;
+}
+
+h1 {
+    text-align: center;
+    margin-bottom: 40px;
+    border-bottom: none;
+}
+
+h2 {
+    font-size: 1.5em;
+    margin-top: 0;
+}
+
+/* 电路图样式 */
+.schematic-display {
+    text-align: center;
+    margin-bottom: 40px;
+}
+.schematic-img {
+    max-width: 80%;
+    height: auto;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+}
+.schematic-note {
+    color: #555;
+    font-style: italic;
+}
+
+/* 主内容区两栏布局 */
+.main-content {
+    display: flex;
+    gap: 40px;
+}
+.card {
+    flex: 1;
+    background-color: #f9f9fc;
+    padding: 25px;
+    border-radius: 10px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+}
+
+/* 表单和按钮样式 */
+form label {
+    display: inline-block;
+    width: 160px;
+    font-weight: 500;
+    margin-right: 10px;
+}
+form input {
+    padding: 10px;
+    width: 220px;
+    margin-bottom: 15px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    box-sizing: border-box;
+}
+.calc-btn {
+    padding: 12px 25px;
+    background-color: #3949ab;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 16px;
+    font-weight: bold;
+    transition: background-color 0.3s;
+    margin-top: 10px;
+}
+.calc-btn:hover {
+    background-color: #1a237e;
+}
+
+/* 结果区域 */
+.result-area {
+    margin-top: 20px;
+    padding: 20px;
+    background-color: #fff;
+    border: 1px solid #e0e0e0;
+    border-radius: 8px;
+    min-height: 80px;
+}
+.result-area table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 10px;
+}
+.result-area th, .result-area td {
+    border: 1px solid #ddd;
+    padding: 12px 15px;
+    text-align: left;
+}
+.result-area th {
+    background-color: #3949ab;
+    color: white;
+    font-weight: bold;
+}
+.result-area tr:nth-child(even) {
+    background-color: #f2f2f2;
+}
+.result-area tr.total {
+    background-color: #e8f5e9;
+    font-weight: bold;
+}
+.result-area tr.selected {
+    background-color: #e3f2fd;
+    border-left: 4px solid #3949ab;
+}
+.result-area .error {
+    color: #c62828;
+}
+.result-area .success-tip {
+    color: #2e7d32;
+    margin-top: 10px;
+    font-size: 0.95em;
+}
+
+/* 全宽卡片 */
+.card.full-width {
+    flex: 1 1 100%;
+    margin-top: 20px;
+}
+
+/* 图表展示区域 */
+.charts-container {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+    margin-top: 20px;
+}
+.chart-box {
+    background-color: #fff;
+    border: 1px solid #e0e0e0;
+    border-radius: 8px;
+    padding: 20px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+}
+.chart-box h3 {
+    margin: 0 0 15px 0;
+    font-size: 1.1em;
+    color: #1a237e;
+}
+.chart-placeholder {
+    min-height: 280px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background-color: #fafafa;
+    border-radius: 6px;
+    border: 1px dashed #ccc;
+}
+.chart-placeholder.chart-clickable {
+    cursor: pointer;
+}
+.chart-placeholder.chart-clickable:hover {
+    background-color: #f0f4ff;
+    border-color: #3949ab;
+}
+.chart-placeholder img {
+    max-width: 100%;
+    height: auto;
+    border-radius: 4px;
+    display: block;
+}
+.chart-placeholder .chart-hint {
+    font-size: 12px;
+    color: #666;
+    margin-top: 8px;
+}
+.chart-placeholder-text {
+    color: #888;
+    font-style: italic;
+    margin: 0;
+}
+
+/* 智能分析区域 */
+#intelligent-analysis .analysis-item {
+    margin: 12px 0;
+    padding: 12px 16px;
+    background-color: #f5f5f5;
+    border-radius: 6px;
+    border-left: 4px solid #3949ab;
+}
+#intelligent-analysis .analysis-item.highlight {
+    background-color: #e8eaf6;
+    border-left-color: #1a237e;
+}
+
+/* 信息文本 */
+.info-text, .schematic-note {
+    color: #555;
+    font-size: 0.95em;
+}
+code {
+    background-color: #f0f0f0;
+    padding: 2px 5px;
+    border-radius: 3px;
+    font-family: 'Courier New', monospace;
+}
+
+/* 图片查看器弹窗（点击图表放大观察） */
+.chart-viewer-overlay {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.9);
+    z-index: 10000;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+.chart-viewer-overlay.active {
+    display: flex;
+}
+.chart-viewer-toolbar {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    padding: 12px 20px;
+    background: linear-gradient(to bottom, rgba(0,0,0,0.7), transparent);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    z-index: 1;
+}
+.chart-viewer-title {
+    color: #fff;
+    font-size: 18px;
+    font-weight: bold;
+}
+.chart-viewer-controls {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+}
+.chart-viewer-btn {
+    padding: 8px 16px;
+    background: rgba(255,255,255,0.2);
+    color: #fff;
+    border: 1px solid rgba(255,255,255,0.4);
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 14px;
+}
+.chart-viewer-btn:hover {
+    background: rgba(255,255,255,0.3);
+}
+.chart-viewer-content {
+    overflow: auto;
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 60px 20px 20px;
+}
+.chart-viewer-content img {
+    max-width: none;
+    transition: transform 0.2s ease;
+    cursor: grab;
+}
+.chart-viewer-content img:active {
+    cursor: grabbing;
+}
+.chart-viewer-zoom-hint {
+    position: absolute;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    color: rgba(255,255,255,0.7);
+    font-size: 13px;
+}
+
+/* 对比结果表样式 */
+#compare-result table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 12px;
+}
+#compare-result th, #compare-result td {
+    padding: 10px 12px;
+    border: 1px solid #d9e5f4;
+    text-align: center;
+}
+#compare-result th {
+    background: #f2f7ff;
+}
+.history-fillback-btn {
+    margin-top: 10px;
+}
+.workspace-item-actions {
+    margin-top: 10px;
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+/* 响应式设计 */
+@media (max-width: 900px) {
+    .main-content {
+        flex-direction: column;
+    }
+    form label, form input {
+        display: block;
+        width: 100%;
+        margin-right: 0;
+    }
+    .charts-container {
+        grid-template-columns: 1fr;
+    }
+}

@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>注册｜智能设计</title>
+    <link rel="icon" href="{{ url_for('static', filename='images/favicon.svg') }}" type="image/svg+xml">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/ai_style.css') }}">
+</head>
+<body class="content-page-body auth-page-body">
+    <div class="auth-shell glass-panel">
+        <a class="brand-link" href="/">智能设计</a>
+        <h1>创建账号</h1>
+        <p class="content-lead">注册后即可体验个性化智能设计平台。</p>
+        <form class="auth-form" id="registerForm">
+            <label>用户名<input type="text" name="username" id="registerUsername" required></label>
+            <label>邮箱<input type="email" name="email" id="registerEmail" required></label>
+            <label>密码<input type="password" name="password" required></label>
+            <button type="submit" class="btn-primary">注册并登录</button>
+        </form>
+        <div class="auth-feedback" id="authFeedback"></div>
+        <p class="auth-switch">已有账号？<a href="/login">去登录</a></p>
+    </div>
+    <script>
+        document.getElementById('registerForm').addEventListener('submit', async function (event) {
+            event.preventDefault();
+            const payload = Object.fromEntries(new FormData(this).entries());
+            const usernameInput = document.getElementById('registerUsername');
+            const emailInput = document.getElementById('registerEmail');
+            usernameInput.classList.remove('input-error');
+            emailInput.classList.remove('input-error');
+            const response = await fetch('/register', {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify(payload)});
+            const data = await response.json();
+            document.getElementById('authFeedback').textContent = data.message || '';
+            if (data.field === 'username') usernameInput.classList.add('input-error');
+            if (data.field === 'email') emailInput.classList.add('input-error');
+            if (data.status === 'success') window.location.href = '/dashboard';
+        });
+    </script>
+</body>
+</html>

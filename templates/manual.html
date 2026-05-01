@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>用户手册｜智能设计</title>
+    <link rel="icon" href="{{ url_for('static', filename='images/favicon.svg') }}" type="image/svg+xml">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/ai_style.css') }}">
+</head>
+<body class="content-page-body">
+    <div class="content-page-shell">
+        <header class="content-topbar glass-panel">
+            <a class="brand-link" href="/">智能设计</a>
+            <nav class="content-nav">
+                <a href="/">首页</a>
+                <a href="/dashboard">功能</a>
+                <a href="/workspace">用户工作台</a>
+                <a href="/manual" class="active">用户手册</a>
+<!--                <a href="/about">网站介绍</a>-->
+            </nav>
+        </header>
+        <main class="content-layout glass-panel">
+            <section>
+                <div class="eyebrow">快速上手</div>
+                <h1>从参数输入到图表解读的一站式操作手册</h1>
+                <p class="content-lead">本手册适用于初次使用平台的用户，也适用于需要快速理解平台功能、图表含义、智能助手模式差异和对话能力的工程学习者与设计人员。</p>
+                <ol class="manual-list">
+                    <li>在首页选择 Buck、Boost、Flyback 或 Forward 拓扑，并输入 Vin、Vout、Iout、Fs 等工况参数。</li>
+                    <li>点击右下角“智能助手”悬浮按钮，在抽屉顶部切换离线、DeepSeek 或 Qwen 模式，并选择对应模型。</li>
+                    <li>点击“开始智能分析”，系统会自动输出效率、纹波、占空比、电感、电容和温升估计。</li>
+                    <li>点击“读取优化结果”，查看现有 ML 优化方案、帕累托前沿图、参数灵敏度分析图及其中文解读。</li>
+                    <li>如需进一步咨询，可直接在智能助手底部输入问题，与助手进行中文工程对话。</li>
+                </ol>
+            </section>
+            <section class="content-card-grid">
+                <article class="content-card"><h2>智能模式说明</h2><p>离线模式使用本地文本知识库；DeepSeek 模式与 Qwen 模式都通过兼容 OpenAI 的远程 API 调用，用户切换后页面状态会同步刷新。</p></article>
+                <article class="content-card"><h2>智能助手对话</h2><p>智能助手的对话对象始终跟随当前选择的模型：离线模式对话走本地知识库，DeepSeek 模式走远程 DeepSeek API，Qwen 模式走远程 Qwen API。</p></article>
+                <article class="content-card"><h2>图像解读</h2><p>每张帕累托前沿图和参数灵敏度分析图下方都增加了中文解读，切换拓扑时，图像和解读会一起刷新。</p></article>
+            </section>
+            <section class="content-card-grid">
+                <article class="content-card"><h2>工作台功能</h2><p>登录后可进入用户工作台，查看历史分析记录、已保存报告、报告导出按钮以及当前参数条件下的智能推荐结果。</p></article>
+                <article class="content-card"><h2>报告保存与导出</h2><p>首页可直接点击“保存当前报告”；报告会自动进入工作台的报告中心，并支持下载当前格式内容。</p></article>
+                <article class="content-card"><h2>常见问题</h2><p>若按钮不可点击，请先确认当前是否已登录；若智能助手未展开，请点击右下角悬浮按钮。</p></article>
+            </section>
+            <section>
+                <div class="eyebrow"></div>
+                <h2>推荐的阅读顺序</h2>
+                <ol class="manual-list">
+                    <li>先看核心结果指标，判断效率、纹波和温升是否处于合理区间。</li>
+                    <li>再看损耗分解图谱，定位导通损耗、开关损耗和磁性器件损耗的主要来源。</li>
+                    <li>最后查看优化图：帕累托前沿图看性能折中，灵敏度分析图看设计参数优先调整方向。</li>
+                </ol>
+            </section>
+        </main>
+        <footer class="content-footer">© {{ year }} 智能设计</footer>
+    </div>
+</body>
+</html>
